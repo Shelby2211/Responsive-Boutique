@@ -1,0 +1,785 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+:root {
+    /* --- Couleurs principales --- */
+    --ivoire:       #faf6f1;  /* Blanc cassé chaud — fond général des pages */
+    --or:           #c9a96e;  /* Doré — couleur d'accent (boutons, titres) */
+    --or-fonce:     #a8864f;  /* Doré plus foncé — utilisé au survol des boutons */
+    --nuit:         #1c1917;  /* Presque noir — texte principal, fond footer */
+    --nuit-doux:    #2d2926;  /* Noir légèrement plus clair — navbar */
+    --gris:         #6b6560;  /* Gris moyen — texte secondaire */
+    --gris-clair:   #ede8e3;  /* Gris très clair — bordures, fonds légers */
+    --rouge-promo:  #c0392b;  /* Rouge — badge "Soldes" */
+    --vert-nouveau: #27ae60;  /* Vert — badge "Nouveau" */
+
+    /* --- Typographie --- */
+    --police-titre: 'Roboto', Georgia, serif; /* Police élégante pour les titres */
+    --police-corps: 'Roboto', Helvetica, sans-serif;     /* Police moderne pour le texte */
+
+    /* --- Effets --- */
+    --ombre-douce:  0 2px 20px rgba(0,0,0,0.08);            /* Ombre légère pour les cartes */
+    --ombre-hover:  0 8px 40px rgba(0,0,0,0.15);            /* Ombre plus forte au survol */
+    --rayon:        10px;                                    /* Arrondi des coins */
+    --transition:   all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Animation fluide et naturelle */
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box; /* Inclut padding et bordure dans la largeur totale */
+    margin: 0;              /* Supprime les marges par défaut du navigateur */
+    padding: 0;             /* Supprime le padding par défaut */
+}
+
+/* Styles de base appliqués à l'ensemble de la page */
+body {
+    font-family: var(--police-corps); /* Police de texte principale */
+    background-color: var(--ivoire);  /* Fond blanc cassé pour toute la page */
+    color: var(--nuit);               /* Couleur du texte par défaut (presque noir) */
+    line-height: 1.7;                 /* Hauteur de ligne généreuse = texte plus aéré */
+    overflow-x: hidden;               /* Cache le défilement horizontal (évite les bugs) */
+}
+
+/* Toutes les images sont responsives par défaut */
+img {
+    max-width: 100%;  /* L'image ne dépasse jamais son conteneur */
+    display: block;   /* Supprime l'espace vide sous les images */
+}
+
+/* Tous les liens : on enlève le soulignement et on applique une animation */
+a {
+    text-decoration: none;         /* Supprime le soulignement par défaut */
+    color: inherit;                /* Hérite de la couleur du texte parent */
+    transition: var(--transition); /* Animation fluide sur tous les changements */
+}
+
+#navbar-principal {
+    position: fixed;               /* Reste collée en haut même au scroll */
+    top: 0;                        /* Positionnée tout en haut */
+    left: 0;                       /* Depuis le bord gauche */
+    width: 100%;                   /* Toute la largeur de la fenêtre */
+    z-index: 1000;                 /* Au-dessus de tout le reste */
+    padding: 20px 0;               /* Espacement vertical interne */
+    transition: var(--transition); /* Animation fluide lors du scroll */
+    background-color: var(--or); /* Fond doré pour la navbar */
+    
+    
+}
+
+ul{
+    list-style: none;
+}
+
+/* NOM DE LA BOUTIQUE dans la navbar */
+.navbar-brand {
+    font-family: var(--police-titre); /* Police élégante pour le nom */
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff !important;           /* Blanc forcé (!important override Bootstrap) */
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;                         /* Espace entre l'icône et le texte */
+}
+
+/* Icône cœur à gauche du nom de la boutique */
+.logo-icon {
+    color: var(--or); /* Dorée */
+    font-size: 1.3rem;
+}
+
+/* Liens du menu de navigation */
+.nav-link {
+    color: rgba(255,255,255,0.85) !important; /* Blanc semi-transparent */
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    padding: 8px 16px !important; /* Zone cliquable plus grande */
+    border-radius: 6px;
+    transition: var(--transition);
+    display: flex;
+}
+
+/* Effet au survol d'un lien de navigation */
+.nav-link:hover {
+    color: #fff !important;
+    background-color: rgba(201,169,110,0.2); /* Légère lueur dorée */
+}
+
+/* Icône du panier */
+.panier-lien {
+    position: relative; /* Nécessaire pour positionner le badge par-dessus */
+    font-size: 1.2rem;
+}
+
+
+/* Bouton burger sur mobile */
+.navbar-toggler {
+    border-color: rgba(255,255,255,0.4) !important;
+}
+.navbar-toggler-icon {
+    filter: invert(1); /* Rend l'icône blanche */
+}
+
+
+.hero-section {
+    /* Dégradé sombre par-dessus l'image pour que le texte reste lisible */
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(28, 25, 23, 0.85) 0%,
+            rgba(28, 25, 23, 0.4) 100%
+        ),
+        url('./bghp.png');
+
+    background-size: cover;          /* L'image couvre toute la surface */
+    background-position: center;     /* Centrée */
+    background-attachment: fixed;    /* Effet parallaxe : l'image reste fixe au scroll */
+    height: 100vh;                   /* 100% de la hauteur de la fenêtre */
+    min-height: 600px;               /* Hauteur minimale même sur petit écran */
+    display: flex;                   /* Flexbox pour centrer le contenu */
+    align-items: center;             /* Centre verticalement */
+    justify-content: center;         /* Centre horizontalement */
+    padding: 100px 20px 60px;        /* Padding haut : 100px pour dégager la navbar */
+    text-align: center;
+}
+
+.hero-contenu {
+    max-width: 700px; /* Largeur maximale du contenu */
+    width: 100%;
+}
+
+/* Petite étiquette décorative au-dessus du titre */
+.hero-badge {
+    display: inline-block;
+    background-color: rgba(201, 169, 110, 0.2);
+    border: 1px solid rgba(201, 169, 110, 0.4);
+    color: var(--or);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+    border-radius: 50px; /* Forme de pilule */
+    margin-bottom: 24px;
+}
+
+.hero-titre {
+    font-family: var(--police-titre);
+    font-size: clamp(2.5rem, 6vw, 5rem); /* min: 2.5rem | standard: 6vw | max: 5rem */
+    font-weight: 300;                     /* Fin pour un look luxueux */
+    color: #fff;
+    line-height: 1.1; /* Hauteur de ligne serrée pour les gros titres */
+    margin-bottom: 24px;
+}
+
+/* Le mot en italique dans le titre (balise <em>) */
+.hero-titre em {
+    font-style: italic;
+    color: var(--or); /* Doré */
+    font-weight: 400;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 300;
+    max-width: 500px;
+    margin: 0 auto 36px; /* Centré + espace en bas */
+    line-height: 1.8;
+}
+
+/* Zone qui contient les deux boutons */
+.hero-boutons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap; /* Les boutons passent à la ligne si nécessaire */
+    margin-bottom: 50px;
+}
+
+/* Bouton principal doré */
+.btn-hero-principal {
+    background-color: var(--or);
+    color: var(--nuit);
+    padding: 14px 32px;
+    border-radius: 50px; /* Forme pilule */
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+    box-shadow: 0 4px 20px rgba(201,169,110,0.4);
+}
+.btn-hero-principal:hover {
+    background-color: var(--or-fonce);
+    color: #fff;
+    transform: translateY(-2px); /* Légère élévation */
+    box-shadow: 0 8px 30px rgba(201,169,110,0.5);
+}
+
+/* Bouton secondaire transparent */
+.btn-hero-secondaire {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+.btn-hero-secondaire:hover {
+    background-color: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.8);
+    color: #fff;
+}
+
+/* Zone des statistiques */
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column; /* Chiffre au-dessus, texte en-dessous */
+    align-items: center;
+}
+
+.stat strong {
+    font-family: var(--police-titre);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--or); /* Dorés */
+    line-height: 1;
+}
+
+.stat span {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.5px;
+}
+
+/* Séparateur vertical entre les stats */
+.separateur-stat {
+    width: 1px;
+    height: 40px;
+    background-color: rgba(255,255,255,0.2);
+}
+
+.entete-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+/* Petit label doré au-dessus du titre */
+.label-section {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--or);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--or); /* Ligne dorée sous le label */
+}
+
+/* Titre de section avec taille fluide */
+.titre-section {
+    font-family: var(--police-titre);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--nuit);
+    margin-bottom: 16px;
+}
+
+.sous-titre-section {
+    font-size: 1rem;
+    color: var(--gris);
+    max-width: 550px;
+    margin: 0 auto; /* Centré */
+    line-height: 1.8;
+}
+
+
+.section-produits {
+    padding: 100px 0;
+    background-color: var(--ivoire);
+}
+
+.carte-produit {
+    background-color: #fff;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-douce);
+    overflow: hidden;              /* Cache ce qui dépasse des coins arrondis */
+    transition: var(--transition);
+    height: 100%;                  /* Toutes les cartes ont la même hauteur */
+    display: flex;
+    flex-direction: column;        /* Image en haut, texte en bas */
+}
+
+.carte-produit:hover {
+    transform: translateY(-8px);    /* La carte remonte de 8px */
+    box-shadow: var(--ombre-hover); /* Ombre plus forte = effet d'élévation */
+}
+
+/* Zone image de la carte */
+.carte-image {
+    position: relative; /* NÉCESSAIRE pour positionner les badges et l'overlay */
+    overflow: hidden;
+}
+
+.carte-image img {
+    width: 100%;
+    height: 260px;          /* Hauteur fixe pour uniformiser les cartes */
+    object-fit: cover;      /* Remplit la zone en rognant sans déformer l'image */
+    transition: transform 0.5s ease;
+}
+
+/* Zoom de l'image au survol de la carte */
+.carte-produit:hover .carte-image img {
+    transform: scale(1.06); /* Agrandissement de 6% */
+}
+
+/* BADGES positionnés en haut à gauche de l'image */
+.badge-produit {
+    position: absolute; /* Par rapport au .carte-image */
+    top: 14px;
+    left: 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    z-index: 2; /* Au-dessus de l'image */
+}
+
+.badge-nouveau { background-color: var(--vert-nouveau); color: #fff; }
+.badge-solde   { background-color: var(--rouge-promo);  color: #fff; }
+
+/* Overlay sombre qui apparaît au survol */
+.carte-overlay {
+    position: absolute;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 → couvre toute l'image */
+    background-color: rgba(28, 25, 23, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;              /* Invisible par défaut */
+    transition: var(--transition);
+}
+
+.carte-produit:hover .carte-overlay {
+    opacity: 1; /* Devient visible au survol */
+}
+
+/* Bouton "Voir le produit" dans l'overlay */
+.btn-voir {
+    background-color: #fff;
+    color: var(--nuit);
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transform: translateY(10px); /* Décalé vers le bas au départ */
+    transition: var(--transition);
+}
+.carte-produit:hover .btn-voir {
+    transform: translateY(0); /* Remonte à sa position normale */
+}
+
+/* Zone de texte sous l'image */
+.carte-corps {
+    padding: 20px;
+    flex: 1;           /* Prend tout l'espace disponible */
+    display: flex;
+    flex-direction: column;
+}
+
+.notation {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.etoiles {
+    color: #f0a500; /* Jaune doré */
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.nb-avis {
+    font-size: 0.8rem;
+    color: var(--gris);
+}
+
+.categorie {
+    font-size: 0.75rem;
+    color: var(--or);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.nom-produit {
+    font-family: var(--police-titre);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--nuit);
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.description-produit {
+    font-size: 0.88rem;
+    color: var(--gris);
+    line-height: 1.7;
+    flex: 1;          /* Prend l'espace disponible pour aligner le bas de carte */
+    margin-bottom: 16px;
+}
+
+/* Pied de la carte : prix + bouton */
+.carte-pied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Prix à gauche, bouton à droite */
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: auto; /* Pousse ce bloc vers le bas */
+    padding-top: 16px;
+    border-top: 1px solid var(--gris-clair);
+}
+
+.zone-prix {
+    display: flex;
+    flex-direction: column; /* Prix actuel au-dessus, ancien prix en-dessous */
+}
+
+.prix-actuel {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--nuit);
+}
+
+.ancien-prix {
+    font-size: 0.8rem;
+    color: var(--gris);
+    text-decoration: line-through; /* Texte barré */
+}
+
+/* Bouton "Acheter" */
+.btn-acheter {
+    background-color: var(--nuit);
+    color: #fff;
+    border: none;            /* Supprime la bordure native des <button> */
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;         /* Curseur "main" */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+    white-space: nowrap;     /* Empêche le texte de passer à la ligne */
+}
+.btn-acheter:hover {
+    background-color: var(--or); /* Devient doré au survol */
+    color: var(--nuit);
+    transform: scale(1.03);
+}
+
+/* Bouton "Voir tous les produits" */
+.btn-voir-tout {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid var(--nuit);
+    color: var(--nuit);
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+}
+.btn-voir-tout:hover {
+    background-color: var(--nuit);
+    color: #fff;
+}
+
+
+.section-apropos {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #f0ebe4 0%, var(--ivoire) 100%);
+}
+
+/* Carte d'avantage */
+.avantage-carte {
+    text-align: center;
+    padding: 40px 30px;
+    background-color: #fff;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre-douce);
+    transition: var(--transition);
+    height: 100%;
+}
+.avantage-carte:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ombre-hover);
+}
+
+/* Icône dans un cercle doré */
+.avantage-icone {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(201, 169, 110, 0.12);
+    border-radius: 50%;              /* Forme circulaire */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;             /* Centré + espace sous l'icône */
+    font-size: 1.8rem;
+    color: var(--or);
+    transition: var(--transition);
+}
+.avantage-carte:hover .avantage-icone {
+    background-color: var(--or); /* Cercle plein doré au survol */
+    color: #fff;
+}
+
+.avantage-carte h3 {
+    font-family: var(--police-titre);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--nuit);
+    margin-bottom: 12px;
+}
+
+.avantage-carte p {
+    font-size: 0.9rem;
+    color: var(--gris);
+    line-height: 1.8;
+}
+
+.footer-principal {
+    background-color: var(--nuit);         /* Fond très sombre */
+    color: rgba(255,255,255,0.7);          /* Texte blanc semi-transparent */
+    padding: 70px 0 0;
+    font-size: 0.9rem;
+}
+
+.footer-logo {
+    font-family: var(--police-titre);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.footer-logo i { color: var(--or); }
+
+.footer-marque p {
+    line-height: 1.8;
+    margin-bottom: 24px;
+    color: rgba(255,255,255,0.6);
+}
+
+/* Icônes des réseaux sociaux */
+.reseaux-sociaux {
+    display: flex;
+    gap: 12px;
+}
+.reseaux-sociaux a {
+    width: 38px;
+    height: 38px;
+    background-color: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+.reseaux-sociaux a:hover {
+    background-color: var(--or);
+    color: var(--nuit);
+    transform: translateY(-3px);
+}
+
+.footer-titre-col {
+    font-family: var(--police-titre);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Liste des liens rapides */
+.footer-liste {
+    list-style: none; /* Supprime les puces */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.footer-liste a {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+}
+.footer-liste a:hover {
+    color: var(--or);
+    padding-left: 4px; /* Légère indentation au survol */
+}
+
+/* Informations de contact */
+.footer-contact {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: rgba(255,255,255,0.6);
+}
+.footer-contact i {
+    color: var(--or);  /* Icônes dorées */
+    margin-top: 3px;
+    flex-shrink: 0;    /* L'icône ne rétrécit pas */
+}
+
+/* Barre du bas : copyright + moyens de paiement */
+.footer-bas {
+    margin-top: 50px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.footer-bas p {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+}
+
+.paiements {
+    display: flex;
+    gap: 14px;
+}
+.paiements i {
+    font-size: 1.4rem;
+    color: rgba(255,255,255,0.4);
+    transition: var(--transition);
+}
+.paiements i:hover { color: var(--or); }
+
+
+/* 
+   RESPONSIVE — TABLETTE (max 991px)
+   
+   "@media" = règle conditionnelle.
+   Tout ce bloc ne s'applique QUE si l'écran fait max 991px.
+   */
+@media (max-width: 991px) {
+    .hero-section {
+        background-attachment: scroll; /* Désactive le parallaxe sur iOS (bug connu) */
+    }
+    .hero-titre {
+        font-size: 2.8rem;
+    }
+}
+
+
+/* 
+   RESPONSIVE — MOBILE (max 767px)
+   S'applique sur les téléphones (moins de 768px de large).
+*/
+@media (max-width: 767px) {
+
+    .hero-section {
+        height: auto;
+        min-height: 100vh;
+        padding: 120px 20px 60px;
+    }
+
+    .hero-titre       { font-size: 2.2rem; }
+    .hero-description { font-size: 1rem; }
+
+    /* Boutons empilés verticalement sur mobile */
+    .hero-boutons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-hero-principal,
+    .btn-hero-secondaire {
+        width: 100%;
+        justify-content: center;
+        max-width: 300px;
+    }
+
+    /* On cache les séparateurs entre les stats sur mobile */
+    .separateur-stat { display: none; }
+
+    .section-produits,
+    .section-apropos  { padding: 60px 0; }
+
+    .carte-image img  { height: 200px; }
+
+    .footer-principal { padding: 50px 0 0; }
+
+    /* Copyright et paiements centrés sur mobile */
+    .footer-bas {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+
+/* 
+   RESPONSIVE — PETIT MOBILE (max 480px)
+   Pour les petits téléphones (iPhone SE, Galaxy A, etc.)
+    */
+@media (max-width: 480px) {
+
+    .hero-titre   { font-size: 1.9rem; }
+    .titre-section { font-size: 1.8rem; }
+    .carte-image img { height: 180px; }
+
+    /* Prix et bouton en colonne sur très petit écran */
+    .carte-pied {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* Bouton "Acheter" pleine largeur */
+    .btn-acheter {
+        justify-content: center;
+        width: 100%;
+    }
+}

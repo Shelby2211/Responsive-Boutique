@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Lux — Boutique en ligne</title>
+    <link rel="stylesheet" href="style.css">
+   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar navbar-expand-lg" id="navbar-principal">
+        <!-- "navbar-expand-lg" de Bootstrap : le menu est horizontal sur grand écran,
+             et passe en menu burger sur mobile (moins de 992px) -->
+
+        <div class="container">
+            <!-- "container" de Bootstrap : centre le contenu avec des marges sur les côtés -->
+
+            <!-- LOGO / NOM DE LA BOUTIQUE -->
+            <!-- "navbar-brand" = style Bootstrap pour le logo/nom de marque -->
+            <a class="navbar-brand" href="#">
+                <span class="logo-icon"><i class="bi bi-bag-heart-fill"></i></span>
+                Le Lux
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                <!-- "ms-auto" de Bootstrap = margin-left: auto → pousse les liens vers la droite -->
+                <ul class="navbar-nav ms-auto">
+
+                    <!-- Chaque lien pointe vers une section de la page grâce aux ancres (#accueil, #produits...) -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#accueil">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#produits">Produits</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#apropos">À propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<section id="accueil" class="hero-section">
+
+    <!-- Contenu centré au milieu de la bannière -->
+    <div class="hero-contenu">
+
+        <!-- Petite étiquette décorative au-dessus du titre -->
+        <span class="hero-badge">✦ Nouvelle Collection 2025</span>
+
+        <!-- Titre principal — <br> crée un retour à la ligne -->
+        <h1 class="hero-titre">
+            L'élégance à<br>
+            <em>portée de clic</em>
+        </h1>
+        <p class="hero-description">
+            Découvrez notre sélection de produits soigneusement choisis,
+            alliant qualité et style pour sublimer votre quotidien.
+        </p>
+
+        <div class="hero-boutons">
+            <!-- Bouton principal (rouge) -->
+            <a href="#produits" class="btn-hero-principal">
+                Découvrir la collection
+                <i class="bi bi-arrow-right"></i>
+            </a>
+            <!-- Bouton secondaire (transparent) -->
+            <a href="#apropos" class="btn-hero-secondaire">En savoir plus</a>
+        </div>
+
+        <!-- Statistiques rapides sous les boutons -->
+        <div class="hero-stats">
+            <div class="stat">
+                <strong>2 500+</strong>
+                <span>Clients satisfaits</span>
+            </div>
+            <div class="separateur-stat"></div>
+            <div class="stat">
+                <strong>150+</strong>
+                <span>Produits disponibles</span>
+            </div>
+            <div class="separateur-stat"></div>
+            <div class="stat">
+                <strong>4.9/5</strong>
+                <span>Note moyenne</span>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="produits" class="section-produits">
+
+    <div class="container">
+
+        <!-- EN-TÊTE DE SECTION : titre + sous-titre -->
+        <div class="entete-section">
+            <span class="label-section">Notre catalogue</span>
+            <h2 class="titre-section">Nos produits phares</h2>
+            <p class="sous-titre-section">
+                Des créations pensées pour vous, avec des matières nobles et un design intemporel.
+            </p>
+        </div>
+
+        <!-- GRILLE DE PRODUITS
+             "row" + "col-*" sont des classes Bootstrap qui créent une grille responsive :
+             - col-12 : 1 carte par ligne sur mobile (100% de largeur)
+             - col-sm-6 : 2 cartes par ligne sur tablette (50% chacune)
+             - col-lg-3 : 4 cartes par ligne sur desktop (25% chacune)
+             "g-4" = gap de 4 entre les cartes (espacement) -->
+        <div class="row g-4">
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="carte-produit">
+
+                    <!-- Zone image avec badge promo positionné dessus -->
+                    <div class="carte-image">
+                        <!-- Image placeholder (remplace par tes vraies images) -->
+                        <img src="./1.jpg"
+                             alt="Montre élégante dorée">
+
+                        <!-- Badge "NOUVEAU" positionné en haut à gauche -->
+                        <span class="badge-produit badge-nouveau">Nouveau</span>
+
+                        <!-- Bouton "Voir le produit" qui apparaît au survol -->
+                        <div class="carte-overlay">
+                            <a href="#" class="btn-voir">Voir le produit</a>
+                        </div>
+                    </div>
+
+                    <!-- Zone texte de la carte -->
+                    <div class="carte-corps">
+
+                        <!-- Étoiles de notation (les étoiles sont des caractères Unicode ★) -->
+                        <div class="notation">
+                            <span class="etoiles">★★★★★</span>
+                            <span class="nb-avis">(128)</span>
+                        </div>
+
+                        <!-- Catégorie du produit -->
+                        <span class="categorie">Accessoires</span>
+
+                        <!-- Nom du produit -->
+                        <h3 class="nom-produit">Montre Élégance Or</h3>
+
+                        <!-- Description courte -->
+                        <p class="description-produit">
+                            Montre en acier doré . Mouvement quartz suisse.
+                        </p>
+
+                        <!-- Zone prix + bouton d'achat -->
+                        <div class="carte-pied">
+                            <div class="zone-prix">
+                                <!-- Prix actuel -->
+                                <span class="prix-actuel">89 900 FCFA</span>
+                            
+                            </div>
+                            <!-- Bouton "Acheter maintenant" -->
+                            <button class="btn-acheter">
+                                <i class="bi bi-bag-plus"></i>
+                                Acheter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+       
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="carte-produit">
+                    <div class="carte-image">
+                        <img src="./BC.jpg"
+                             alt="Parfum de luxe">
+                        <!-- Badge "SOLDE" en rouge -->
+                        <span class="badge-produit badge-solde">-25%</span>
+                        <div class="carte-overlay">
+                            <a href="#" class="btn-voir">Voir le produit</a>
+                        </div>
+                    </div>
+                    <div class="carte-corps">
+                        <div class="notation">
+                            <span class="etoiles">★★★★☆</span>
+                            <span class="nb-avis">(94)</span>
+                        </div>
+                        <span class="categorie">Parfumerie</span>
+                        <h3 class="nom-produit">Black Chanel</h3>
+                        <p class="description-produit">
+                            Parfum de luxe pour une fragrance intemporelle.
+                        </p>
+                        <div class="carte-pied">
+                            <div class="zone-prix">
+                                <span class="prix-actuel">52 500 FCFA</span>
+                                <span class="ancien-prix">70 000 FCFA</span>
+                            </div>
+                            <button class="btn-acheter">
+                                <i class="bi bi-bag-plus"></i>
+                                Acheter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+     
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="carte-produit">
+                    <div class="carte-image">
+                        <img src="./Yves ST Laurent.jpg"
+                             alt="Parfum de luxe">
+                        <!-- Pas de badge sur cette carte -->
+                        <div class="carte-overlay">
+                            <a href="#" class="btn-voir">Voir le produit</a>
+                        </div>
+                    </div>
+                    <div class="carte-corps">
+                        <div class="notation">
+                            <span class="etoiles">★★★★★</span>
+                            <span class="nb-avis">(212)</span>
+                        </div>
+                        <span class="categorie">Parfumerie</span>
+                        <h3 class="nom-produit">Parfum Oud Soir</h3>
+                        <p class="description-produit">
+                            Fragrance orientale boisée aux notes de bois de oud, ambre et vanille.
+                        </p>
+                        <div class="carte-pied">
+                            <div class="zone-prix">
+                                <span class="prix-actuel">45 000 FCFA</span>
+                            </div>
+                            <button class="btn-acheter">
+                                <i class="bi bi-bag-plus"></i>
+                                Acheter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="carte-produit">
+                    <div class="carte-image">
+                        <img src="./12.png"
+                             alt="Sac à main en cuir">
+                        <span class="badge-produit badge-nouveau">Tendance</span>
+                        <div class="carte-overlay">
+                            <a href="#" class="btn-voir">Voir le produit</a>
+                        </div>
+                    </div>
+                    <div class="carte-corps">
+                        <div class="notation">
+                            <span class="etoiles">★★★★★</span>
+                            <span class="nb-avis">(67)</span>
+                        </div>
+                        <span class="categorie">Maroquinerie</span>
+                        <h3 class="nom-produit">Sac Cuir Milano</h3>
+                        <p class="description-produit">
+                            Sac à main en cuir pleine fleur cousu main, doublure en soie naturelle.
+                        </p>
+                        <div class="carte-pied">
+                            <div class="zone-prix">
+                                <span class="prix-actuel">135 000 FCFA</span>
+                                <span class="ancien-prix">160 000 FCFA</span>
+                            </div>
+                            <button class="btn-acheter">
+                                <i class="bi bi-bag-plus"></i>
+                                Acheter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- Fin de la grille Bootstrap (.row) -->
+
+        <!-- Bouton "Voir tous les produits" centré sous la grille -->
+        <div class="text-center mt-5">
+            <a href="#" class="btn-voir-tout">
+                Voir tous nos produits
+                <i class="bi bi-arrow-right-circle"></i>
+            </a>
+        </div>
+
+    </div>
+    <!-- Fin du .container Bootstrap -->
+
+</section>
+<section id="apropos" class="section-apropos">
+
+    <div class="container">
+
+        <div class="entete-section entete-clair">
+            <span class="label-section">Pourquoi nous choisir</span>
+            <h2 class="titre-section">Notre engagement qualité</h2>
+        </div>
+
+        <!-- 3 colonnes responsive avec Bootstrap
+             col-md-4 = 3 colonnes sur écran moyen et grand
+             col-12 = 1 colonne (empilées) sur mobile -->
+        <div class="row g-4">
+
+            <div class="col-12 col-md-4">
+                <div class="avantage-carte">
+                    <div class="avantage-icone">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <h3>Livraison rapide</h3>
+                    <p>Expédition sous 24h en Afrique de l'Ouest. Livraison gratuite dès 50 000 FCFA d'achat.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="avantage-carte">
+                    <div class="avantage-icone">
+                       <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3>Produits authentiques</h3>
+                    <p>Chaque produit est vérifié et certifié. Nous garantissons 100% d'authenticité.</p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="avantage-carte">
+                    <div class="avantage-icone">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </div>
+                    <h3>Retour facile</h3>
+                    <p>Retour gratuit sous 30 jours sans condition. Remboursement complet garanti.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<footer id="contact" class="footer-principal">
+
+    <div class="container">
+
+        <!-- Grille du footer en 3 colonnes sur desktop, 1 sur mobile -->
+        <div class="row g-5">
+
+            <!-- COLONNE 1 : Logo + description -->
+            <div class="col-12 col-md-4">
+                <div class="footer-marque">
+                    <!-- Logo répété dans le footer -->
+                    <div class="footer-logo">
+                        <i class="bi bi-bag-heart-fill"></i>
+                        Le Lux
+                    </div>
+                    <p>
+                        Votre boutique de confiance pour des produits de qualité supérieure.
+                        Livraison partout en Afrique de l'Ouest.
+                    </p>
+                    <!-- Icônes des réseaux sociaux -->
+                    <div class="reseaux-sociaux">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-square-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-square-x-twitter"></i></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-square-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLONNE 2 : Liens rapides -->
+            <div class="col-12 col-md-4">
+                <h4 class="footer-titre-col">Liens rapides</h4>
+                <!-- Liste de liens sans style de liste (grâce au CSS) -->
+                <ul class="footer-liste">
+                    <li><a href="#accueil"><i class="bi bi-chevron-right"></i> Accueil</a></li>
+                    <li><a href="#produits"><i class="bi bi-chevron-right"></i> Produits</a></li>
+                    <li><a href="#apropos"><i class="bi bi-chevron-right"></i> À propos</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i> Politique de retour</a></li>
+                    <li><a href="#"><i class="bi bi-chevron-right"></i> FAQ</a></li>
+                </ul>
+            </div>
+
+            <!-- COLONNE 3 : Informations de contact -->
+            <div class="col-12 col-md-4">
+                <h4 class="footer-titre-col">Nous contacter</h4>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <span>Dakar, Sénégal — Almadies</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-telephone-fill"></i>
+                        <span>+221 77 000 00 00</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-envelope-fill"></i>
+                        <span>contact@lelux.sn</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-clock-fill"></i>
+                        <span>Lun–Sam : 9h – 19h</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+
+        <!-- BARRE DU BAS : copyright + moyens de paiement -->
+        <div class="footer-bas">
+            <p>© 2025 Le Lux. Tous droits réservés.</p>
+   
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+
+</body>
+</html>
